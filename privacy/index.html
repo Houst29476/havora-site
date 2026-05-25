@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Privacy Policy — Havora</title>
+<meta name="description" content="Havora's privacy policy. We don't collect, sell, or share your data. Your books live on your phone." />
+<style>
+  :root { --ink:#1a2638; --gold:#d97a2b; --paper:#f3ecdf; --muted:#6c6256; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 4rem 1.5rem; }
+  .brandbar { font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; }
+  .brandbar a { color: var(--ink); text-decoration: none; }
+  .brandbar span { color: var(--gold); }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+  .updated { color: var(--muted); font-size: 0.9rem; margin: 0 0 2.5rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+  p, li { color: #2c2c2c; }
+  ul { padding-left: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.08); }
+  th { background: rgba(255,255,255,0.45); }
+  code { background: rgba(0,0,0,0.06); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  footer { border-top: 1px solid rgba(0,0,0,0.08); margin-top: 4rem; padding-top: 2rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  footer a { color: var(--ink); text-decoration: none; margin: 0 0.75rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar"><a href="/">Hav<span>o</span>ra</a></div>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: May 24, 2026 · Applies to Havora v1.0 on iOS and Android</p>
+
+  <h2>The short version</h2>
+  <p><strong>Your data lives on your device.</strong> Havora has no servers for your books. Every invoice, expense, client, time entry, and receipt is stored locally on your phone. We do not collect, sell, share, or fingerprint your data. We have nothing to lose, leak, or hand over.</p>
+
+  <p>The one exception is your subscription status, which is processed by Apple or Google and relayed to us through RevenueCat strictly so the app knows whether you have Pro features unlocked. Details below.</p>
+
+  <h2>What we collect — and don't collect</h2>
+
+  <table>
+    <thead>
+      <tr><th>Category</th><th>Collected?</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Name, email, phone</td><td>No</td><td>Onboarding asks for a first name to personalize greetings — stored on-device only. No email or phone is captured anywhere.</td></tr>
+      <tr><td>Financial info</td><td>No</td><td>Your invoices, expenses, bank info (which we never see), client list — all stay on your phone.</td></tr>
+      <tr><td>Receipt photos</td><td>No</td><td>Receipt images are processed by Apple's on-device Vision OCR. Neither the image nor the recognized text is transmitted off your device.</td></tr>
+      <tr><td>Location</td><td>No</td><td>Havora never requests or accesses your location.</td></tr>
+      <tr><td>Contacts, photos, calendar</td><td>No</td><td>Photo library access (if granted) is only used to import receipt images you select — nothing else is read.</td></tr>
+      <tr><td>Usage analytics</td><td>No</td><td>No event tracking is enabled in v1.0. No third-party analytics SDK is installed.</td></tr>
+      <tr><td>Crash diagnostics</td><td>No</td><td>No crash reporting SDK is installed in v1.0. Crashes are visible only to you via the in-app error log (Settings → View error log).</td></tr>
+      <tr><td>Advertising identifiers</td><td>No</td><td>Havora shows no ads and does not request the Apple IDFA or Google AAID.</td></tr>
+      <tr><td>Anonymous subscription identifier</td><td>Yes</td><td>RevenueCat receives a random anonymous ID per install and your subscription tier (monthly / annual / none) so the app can unlock Pro features. Never linked to your name, email, or any personal data.</td></tr>
+      <tr><td>Purchase receipt</td><td>Yes</td><td>Apple App Store and Google Play receive payment from you and send a receipt to RevenueCat. We receive only the entitlement status. We never see your payment method, billing address, or other financial details.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>On-device AI</h2>
+  <p>"Ask Havora" free-form answers, when available, use Apple's <strong>Foundation Models</strong> framework (iOS 26+, Apple Intelligence enabled). Per Apple's developer documentation, the on-device model variant does not transmit prompts off the device. When the device or OS doesn't support on-device AI, free-form questions fall back to a deterministic template router that operates entirely on data already on your device.</p>
+
+  <p>Receipt scanning uses Apple's <strong>Vision</strong> framework (<code>VNRecognizeTextRequest</code>), which is fully on-device. The recognized text is stored locally as part of the expense record; no copy is transmitted.</p>
+
+  <h2>Third-party services</h2>
+  <p>Havora uses one third-party service:</p>
+  <ul>
+    <li><strong>RevenueCat</strong> — handles subscription receipts and entitlement validation. Receives only the anonymous identifier and subscription tier. RevenueCat's privacy policy: <a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a>.</li>
+  </ul>
+  <p>Havora does <strong>not</strong> use any analytics, ad networks, A/B testing tools, crash reporters, or marketing attribution SDKs in v1.0.</p>
+
+  <h2>Your rights</h2>
+  <ul>
+    <li><strong>Export everything.</strong> Settings → Export → "Export everything to JSON" gives you a complete copy of your data in a portable format. The export never touches our servers; it stays on your phone until you choose to share it.</li>
+    <li><strong>Delete everything.</strong> Settings → Privacy → "Wipe Havora" removes every invoice, expense, client, and time entry from the device. There is no server-side copy to delete because there is no server.</li>
+    <li><strong>Cancel your subscription.</strong> Through your App Store or Google Play subscription settings, at any time, without contacting us. The app continues to function in free mode after cancellation.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Havora is not directed at children under 13 (or the equivalent minimum age in your jurisdiction). We do not knowingly collect data from children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we ever add a feature that changes what data is collected — for example, turning on analytics or crash reporting — we will update this page, update the App Store and Google Play privacy disclosures, and update the in-app Privacy screen in the same release. The most recent revision date is shown at the top of this page.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy or how Havora handles data: <a href="mailto:support@masdineroventures.com">support@masdineroventures.com</a></p>
+
+  <p>Havora is published by Mas Dinero Ventures LLC.</p>
+
+  <footer>
+    <a href="/">Home</a> · <a href="/support">Support</a> · <a href="mailto:support@masdineroventures.com">Contact</a>
+    <div style="margin-top:1rem;">© 2026 Mas Dinero Ventures LLC</div>
+  </footer>
+</div>
+</body>
+</html>
