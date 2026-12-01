@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Privacy Policy — Havora</title>
-<meta name="description" content="Havora's privacy policy. We don't collect, sell, or share your data. Your books live on your phone." />
+<meta name="description" content="Havora's privacy policy. Your books stay on your phone. What the app sends, to whom, and how to turn it off." />
 <style>
   :root { --ink:#1a2638; --gold:#d97a2b; --paper:#f3ecdf; --muted:#6c6256; }
   * { box-sizing: border-box; }
@@ -29,14 +29,21 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="brandbar"><a href="/">Hav<span>o</span>ra</a></div>
+  <div class="brandbar"><a href="../">Hav<span>o</span>ra</a></div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: May 24, 2026 · Applies to Havora v1.0 on iOS and Android</p>
+  <p class="updated">Last updated: December 1, 2026 · Applies to Havora 1.0.17 on iOS and Android</p>
 
   <h2>The short version</h2>
-  <p><strong>Your data lives on your device.</strong> Havora has no servers for your books. Every invoice, expense, client, time entry, and receipt is stored locally on your phone. We do not collect, sell, share, or fingerprint your data. We have nothing to lose, leak, or hand over.</p>
+  <p><strong>Your books stay on your device.</strong> Havora has no servers for your books. Every invoice, expense, client, time entry, and receipt is stored in encrypted storage on your phone and is never uploaded. We hold no copy of them, so there is none for us to lose, leak, or hand over. We do not sell your data, share it for advertising, or fingerprint your device.</p>
 
-  <p>The one exception is your subscription status, which is processed by Apple or Google and relayed to us through RevenueCat strictly so the app knows whether you have Pro features unlocked. Details below.</p>
+  <p>Havora does send a few things off your phone. None of them contain your financial records:</p>
+  <ul>
+    <li>Your <strong>subscription status</strong>, processed by Apple or Google and relayed through RevenueCat, so the app knows whether you have Pro features unlocked.</li>
+    <li><strong>Usage analytics</strong> — on unless you turn it off. Anonymous events about which parts of the app you use, sent to our own server, not to an analytics company.</li>
+    <li><strong>Crash reports</strong> — sent to Sentry, a crash-reporting service, so we can find and fix what breaks.</li>
+    <li>Two requests that carry no identifier: each time the app starts it asks our server how often it may show the upgrade screen, and on Android, if you choose to, it downloads the on-device AI model.</li>
+  </ul>
+  <p>Details for each are below. As with any internet request, the server that receives one of these sees your phone's IP address.</p>
 
   <h2>What we collect — and don't collect</h2>
 
@@ -45,35 +52,41 @@
       <tr><th>Category</th><th>Collected?</th><th>Notes</th></tr>
     </thead>
     <tbody>
-      <tr><td>Name, email, phone</td><td>No</td><td>Onboarding asks for a first name to personalize greetings — stored on-device only. No email or phone is captured anywhere.</td></tr>
-      <tr><td>Financial info</td><td>No</td><td>Your invoices, expenses, bank info (which we never see), client list — all stay on your phone.</td></tr>
-      <tr><td>Receipt photos</td><td>No</td><td>Receipt images are processed by Apple's on-device Vision OCR. Neither the image nor the recognized text is transmitted off your device.</td></tr>
+      <tr><td>Name, email, phone</td><td>No</td><td>Havora has no accounts and never asks for your email or phone number. If you give a first name for greetings, and names or emails for your clients, they are stored on your device only.</td></tr>
+      <tr><td>Financial info</td><td>No</td><td>Your invoices, expenses, bank info (which we never see), client list — all stay on your phone. Exact amounts are never sent. The one money-related signal that leaves the phone is described under Usage analytics: when you create an invoice, the event says only which of five broad bands its total falls in.</td></tr>
+      <tr><td>Receipt photos</td><td>No</td><td>Receipt images you import are read on your phone: by Apple's Vision framework on iPhone, and by Google's ML Kit text recognition, built into the app, on Android. What it reads fills in the expense, which is stored on your phone. Neither the image nor the recognized text is sent anywhere.</td></tr>
       <tr><td>Location</td><td>No</td><td>Havora never requests or accesses your location.</td></tr>
       <tr><td>Contacts, photos, calendar</td><td>No</td><td>Photo library access (if granted) is only used to import receipt images you select — nothing else is read.</td></tr>
-      <tr><td>Usage analytics</td><td>No</td><td>No event tracking is enabled in v1.0. No third-party analytics SDK is installed.</td></tr>
-      <tr><td>Crash diagnostics</td><td>No</td><td>No crash reporting SDK is installed in v1.0. Crashes are visible only to you via the in-app error log (Settings → View error log).</td></tr>
+      <tr><td>Usage analytics</td><td>Yes, unless you turn it off</td><td>On when you install Havora. The switch Settings → Privacy → "Share anonymous usage &amp; crash data" turns it off or back on at any time; turning it off stops recording events and deletes any still waiting on the phone. While it is on, Havora sends anonymous usage events to our own server (hosted on Supabase), not to an analytics company, about every 30 seconds while the app is open and when you leave it: when the app is opened, which setup screens you reach and how long setup took, whether you turned on app lock, which suggestions on the home screen you open or dismiss, whether you allowed reminders, how many are scheduled and when you open the app from one, that a client was added, that an invoice was created or marked sent (with its number of line items, and its total only as one of five broad bands — under 100, 100–500, 500–2,000, 2,000–10,000, or over 10,000 — without the currency), when the upgrade screen is shown, closed or skipped and roughly how long it was open, plan and purchase events (which plan, and whether a purchase started, succeeded, was cancelled or failed, with the store's error code), and whether the app's storage failed to open. Each event carries the app version, whether the phone is an iPhone or Android, the time, a random session ID and the anonymous install ID (see below). Events never contain client names, invoice or expense details, notes, receipt images or their text, your Ask Havora questions, or anything else you typed. They are sent over HTTPS and are not used for advertising. No third-party analytics SDK is installed.</td></tr>
+      <tr><td>App launch and purchase events (second copy)</td><td>Yes</td><td>When you leave the app, Havora also sends a smaller set of events to a second server of ours (hosted on Vercel): app launches and sessions, setup steps and how long setup took, when the upgrade screen is shown or closed, the start and result of a purchase or a restore (the plan, and the error the store reported if it failed), and a periodic summary of which of these parts of the app were used. They carry the anonymous install ID, the app version and build number, whether the phone is an iPhone or Android, the time and a random session ID — the same kind of data as the usage events above, never your content. To send them, the app first registers its install ID with that server to get a short-lived access key. In Havora 1.0.17 the "Share anonymous usage &amp; crash data" switch does not stop these events.</td></tr>
+      <tr><td>Crash diagnostics</td><td>Yes</td><td>Crash and error reports are sent to Sentry, a crash-reporting service (our account uses its US region), so we can find and fix what breaks. A report contains the error and where in the app's code it happened, the app version and build, the phone model and system version, a short trail of recent technical events in the app, and the anonymous install ID. Havora does not put your records into reports, and before an error report from the app's code is sent, Havora's own filter removes anything that looks like a money amount and any field named for financial data, such as amounts, client names or receipt text. Sentry also receives a sample (about 1 in 10) of performance measurements, such as how long the app took to start, and whether each app session ended in a crash. The "Share anonymous usage &amp; crash data" switch stops the error reports Havora sends itself. In Havora 1.0.17 it does not stop crash reports from Sentry's automatic crash handler, the performance sample, or the session data.</td></tr>
+      <tr><td>Upgrade-screen setting</td><td>No</td><td>Each time the app starts, it asks our own server (hosted on Vercel) how many times per session it may show the upgrade screen. The request carries no identifier and no data about you or your use of the app.</td></tr>
       <tr><td>Advertising identifiers</td><td>No</td><td>Havora shows no ads and does not request the Apple IDFA or Google AAID.</td></tr>
-      <tr><td>Anonymous subscription identifier</td><td>Yes</td><td>RevenueCat receives a random anonymous ID per install and your subscription tier (monthly / annual / none) so the app can unlock Pro features. Never linked to your name, email, or any personal data.</td></tr>
+      <tr><td>Anonymous install identifier</td><td>Yes</td><td>A random ID created when you first open Havora. It is not derived from your phone, your Apple or Google account, or any advertising identifier, and it does not survive uninstalling the app. The same ID goes to RevenueCat with your subscription tier (monthly / annual / none) so the app can unlock Pro features, and with the usage events and crash reports above, so those records can be connected to one another. It is never linked to your name, email, or any personal data.</td></tr>
       <tr><td>Purchase receipt</td><td>Yes</td><td>Apple App Store and Google Play receive payment from you and send a receipt to RevenueCat. We receive only the entitlement status. We never see your payment method, billing address, or other financial details.</td></tr>
     </tbody>
   </table>
 
   <h2>On-device AI</h2>
-  <p>"Ask Havora" free-form answers, when available, use Apple's <strong>Foundation Models</strong> framework (iOS 26+, Apple Intelligence enabled). Per Apple's developer documentation, the on-device model variant does not transmit prompts off the device. When the device or OS doesn't support on-device AI, free-form questions fall back to a deterministic template router that operates entirely on data already on your device.</p>
+  <p>"Ask Havora" free-form answers, when available, are written on your phone. On iPhone they use Apple's <strong>Foundation Models</strong> framework (iOS 26+, Apple Intelligence enabled); per Apple's developer documentation, the on-device model variant does not transmit prompts off the device. On Android they use Google's <strong>Gemma</strong> model, run on the phone through Google's MediaPipe library. The model file (about 530 MB) is downloaded only when you tap to download it in Ask Havora, from our file host on Cloudflare; the download request carries no identifier and nothing you typed. When on-device AI isn't available, free-form questions fall back to a deterministic template router that operates entirely on data already on your device.</p>
 
-  <p>Receipt scanning uses Apple's <strong>Vision</strong> framework (<code>VNRecognizeTextRequest</code>), which is fully on-device. The recognized text is stored locally as part of the expense record; no copy is transmitted.</p>
+  <p>Receipt scanning uses Apple's <strong>Vision</strong> framework (<code>VNRecognizeTextRequest</code>) on iPhone and Google's <strong>ML Kit</strong> text recognition on Android. Both run fully on the device. What they read is saved on your phone as part of the expense; no copy is transmitted.</p>
 
   <h2>Third-party services</h2>
-  <p>Havora uses one third-party service:</p>
+  <p>Havora uses three outside services:</p>
   <ul>
-    <li><strong>RevenueCat</strong> — handles subscription receipts and entitlement validation. Receives only the anonymous identifier and subscription tier. RevenueCat's privacy policy: <a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a>.</li>
+    <li><strong>RevenueCat</strong> — handles subscription receipts and entitlement validation. Receives the anonymous install ID and your subscription tier. RevenueCat's privacy policy: <a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a>.</li>
+    <li><strong>Sentry</strong> — receives crash and error reports, a performance sample and session data, as described above, with the anonymous install ID. Sentry's privacy policy: <a href="https://sentry.io/privacy/" rel="noopener">https://sentry.io/privacy/</a>.</li>
+    <li><strong>Cloudflare</strong> — Android only: hosts the on-device AI model file that Ask Havora downloads when you tap download. Cloudflare receives an ordinary download request — your IP address and your phone's standard request headers — and nothing else. Cloudflare's privacy policy: <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">https://www.cloudflare.com/privacypolicy/</a>.</li>
   </ul>
-  <p>Havora does <strong>not</strong> use any analytics, ad networks, A/B testing tools, crash reporters, or marketing attribution SDKs in v1.0.</p>
+  <p>Our own servers, which receive the usage events and answer the upgrade-screen request, are hosted on Supabase and Vercel.</p>
+  <p>Havora does <strong>not</strong> use any third-party analytics SDKs, ad networks, A/B testing tools, or marketing attribution SDKs.</p>
 
   <h2>Your rights</h2>
   <ul>
-    <li><strong>Export everything.</strong> Settings → Export → "Export everything to JSON" gives you a complete copy of your data in a portable format. The export never touches our servers; it stays on your phone until you choose to share it.</li>
-    <li><strong>Delete everything.</strong> Settings → Privacy → "Wipe Havora" removes every invoice, expense, client, and time entry from the device. There is no server-side copy to delete because there is no server.</li>
+    <li><strong>Export everything.</strong> Settings → Privacy → "Export all data (JSON)" gives you a complete copy of your data in one portable file. The export is made on your phone and never touches our servers; it goes only where you choose to share it.</li>
+    <li><strong>Delete everything.</strong> Settings → Privacy → "Wipe Havora" removes every invoice, expense, client, time entry, and Ask Havora answer from the device, along with the export files and invoice PDFs Havora made. It keeps two things: the anonymous install ID, so your subscription stays attached to this install, and your choice for the "Share anonymous usage &amp; crash data" switch. There is no server-side copy of your books to delete. To have the usage events and crash reports linked to your install deleted, or your anonymous subscription record at RevenueCat, email <a href="mailto:support@masdineroventures.com">support@masdineroventures.com</a>.</li>
+    <li><strong>Turn off usage analytics.</strong> Settings → Privacy → "Share anonymous usage &amp; crash data", at any time. What it stops in Havora 1.0.17 is described in the table above.</li>
     <li><strong>Cancel your subscription.</strong> Through your App Store or Google Play subscription settings, at any time, without contacting us. The app continues to function in free mode after cancellation.</li>
   </ul>
 
@@ -81,7 +94,7 @@
   <p>Havora is not directed at children under 13 (or the equivalent minimum age in your jurisdiction). We do not knowingly collect data from children.</p>
 
   <h2>Changes to this policy</h2>
-  <p>If we ever add a feature that changes what data is collected — for example, turning on analytics or crash reporting — we will update this page, update the App Store and Google Play privacy disclosures, and update the in-app Privacy screen in the same release. The most recent revision date is shown at the top of this page.</p>
+  <p>If we ever add a feature that changes what data is collected — for example, a new kind of usage event or a new service that receives data — we will update this page, update the App Store and Google Play privacy disclosures, and update the in-app Privacy screen in the same release. The most recent revision date is shown at the top of this page.</p>
 
   <h2>Contact</h2>
   <p>Questions about this policy or how Havora handles data: <a href="mailto:support@masdineroventures.com">support@masdineroventures.com</a></p>
@@ -89,7 +102,7 @@
   <p>Havora is published by Mas Dinero Ventures LLC.</p>
 
   <footer>
-    <a href="/">Home</a> · <a href="/support">Support</a> · <a href="mailto:support@masdineroventures.com">Contact</a>
+    <a href="../">Home</a> · <a href="../support/">Support</a> · <a href="mailto:support@masdineroventures.com">Contact</a>
     <div style="margin-top:1rem;">© 2026 Mas Dinero Ventures LLC</div>
   </footer>
 </div>
